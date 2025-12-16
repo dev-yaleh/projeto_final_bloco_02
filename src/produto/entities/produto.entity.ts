@@ -17,6 +17,14 @@ export class Produto {
      @Column('decimal', { precision: 10, scale: 2 })
     valor: number;
 
+    @IsNotEmpty()
+    @Column({ length: 15, nullable: false })
+    disponivel: string;
+
+    @IsNotEmpty()
+    @Column({ length: 500, nullable: false })
+    principioAtivo: string;
+
     @ManyToOne(() => Categoria, (categoria) => categoria.produto, {
         onDelete: 'CASCADE'
     })

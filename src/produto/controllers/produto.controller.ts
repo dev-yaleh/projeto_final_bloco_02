@@ -26,6 +26,18 @@ export class ProdutoController {
     return this.produtoService.findAllByDescricao(valor);
   }
 
+  @Get('/disponivel/:disponivel')
+  @HttpCode(HttpStatus.OK)
+  findAllByDisponivel(@Param('disponivel') disponivel: string): Promise<Produto[]> {
+    return this.produtoService.findAllByDisponivel(disponivel);
+  }
+
+  @Get('principioAtivo/:principioAtivo')
+  @HttpCode(HttpStatus.OK)
+  findAllByPrincipioAtivo(@Param('principioAtivo') principioAtivo: string): Promise<Produto[]> {
+    return this.produtoService.findAllByPrincipioAtivo(principioAtivo)
+  }
+
   @Post()
   @HttpCode(HttpStatus.CREATED)
   create(@Body() produto: Produto): Promise<Produto> {

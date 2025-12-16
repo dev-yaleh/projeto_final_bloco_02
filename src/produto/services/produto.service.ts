@@ -46,6 +46,28 @@ export class ProdutoService {
         })
     }
 
+    async findAllByDisponivel(disponivel: string): Promise<Produto[]> {
+        return await this.produtoRepository.find({
+            where: {
+                disponivel: ILike(`%${disponivel}%`)
+            },
+            relations: {
+                categoria: true
+            }
+        })
+    }
+
+    async findAllByPrincipioAtivo(principioAtivo: string): Promise<Produto[]>{
+        return await this.produtoRepository.find({
+            where: {
+                principioAtivo: ILike(`%${principioAtivo}%`)
+            },
+            relations: {
+                categoria: true
+            }
+        })
+    }
+
     async create(Produto: Produto): Promise<Produto> {
         return await this.produtoRepository.save(Produto);
     }
