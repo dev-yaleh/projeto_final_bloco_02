@@ -14,6 +14,9 @@ export class CategoriaService {
 
     async findAll(): Promise<Categoria[]> {
         return await this.cateroriaRepository.find({
+            relations: {
+                produto: true
+            }
                  });
     }
 
@@ -23,6 +26,10 @@ export class CategoriaService {
             where: {
                 id: id
             },
+            relations: {
+                produto: true
+            }
+
         });
 
         if (!categoria)
@@ -36,7 +43,10 @@ export class CategoriaService {
             where: {
                 tipo: ILike(`%${tipo}%`)
             },
-        
+            relations: {
+                produto: true
+            }
+            
         });
     }
 
